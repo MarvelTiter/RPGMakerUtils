@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:RPGMakerUtils.Views"
              xmlns:vm="clr-namespace:RPGMakerUtils.ViewModels"
              xmlns:conv="clr-namespace:RPGMakerUtils.Converters"
+             xmlns:c="clr-namespace:RPGMakerUtils.Controller"
              Foreground="Black" Padding="10"
              mc:Ignorable="d" d:Background="White" d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.DataContext>
@@ -52,7 +53,32 @@
         </TextBlock>
 
         <Button Grid.Row="2"  Grid.ColumnSpan="2" FontSize="20" 
-                Content="改字体" Command="{Binding EditFontCommand}" Margin="0,5,0,0"/>
-        <Button Grid.Row="2"  Grid.Column="2" FontSize="20"  Content="回退" Command="{Binding RestoreCommand}" Margin="5,5,0,0"/>
+                Command="{Binding EditFontCommand}" 
+                c:GamepadBindings.GamepadA="{Binding EditFontCommand}"
+                Tag="EditFontUserControl.Do"
+                Margin="0,5,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="20">改字体</TextBlock>
+                <c:GamepadA Grid.Column="1"></c:GamepadA>
+            </Grid>
+        </Button>
+        <Button Grid.Row="2"  Grid.Column="2" FontSize="20" 
+                Command="{Binding RestoreCommand}" 
+                c:GamepadBindings.GamepadB="{Binding RestoreCommand}"
+                Tag="EditFontUserControl.Back"
+                Margin="5,5,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="20">回退</TextBlock>
+                <c:GamepadB Grid.Column="1"></c:GamepadB>
+            </Grid>
+        </Button>
     </Grid>
 </UserControl>

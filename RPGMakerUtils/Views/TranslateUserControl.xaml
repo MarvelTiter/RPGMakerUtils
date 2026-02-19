@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:RPGMakerUtils.Views"
              xmlns:vm="clr-namespace:RPGMakerUtils.ViewModels"
              xmlns:conv="clr-namespace:RPGMakerUtils.Converters"
+             xmlns:c="clr-namespace:RPGMakerUtils.Controller"
              Foreground="Black" Padding="10"
              mc:Ignorable="d" d:Background="White" d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
@@ -17,30 +18,61 @@
         <vm:TranslateViewModel/>
     </UserControl.DataContext>
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="4*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="0.5*"/>
-        </Grid.ColumnDefinitions>
+
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <StackPanel>
-            <TextBlock>
-                原文件会备份到 游戏文件夹/<Run Text="{Binding GameVersion, Converter={StaticResource VersionWwwPathConverter}}"/>data.zip
-                <Run Text="{Binding GameDataBackupZipPath, Converter={StaticResource FileExistsConverter}, Mode=OneWay}"/>
-                <LineBreak/>
-                <Bold>翻译文件：</Bold>
-                <Run Text="{Binding TranslateJsonPath, Converter={StaticResource FileNameConverter}}"/>
-            </TextBlock>
-            <CheckBox Content="大范围模式（如果报错可以取消，如果还报错，请提交Issue）" IsChecked="{Binding IsUnsafeMode}" VerticalContentAlignment="Center"/>
-        </StackPanel>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock>原文件会备份到 游戏文件夹/
+                    <Run Text="{Binding GameVersion, Converter={StaticResource VersionWwwPathConverter}}"/>data.zip
+                    <Run Text="{Binding GameDataBackupZipPath, Converter={StaticResource FileExistsConverter}, Mode=OneWay}"/>
+                    <LineBreak/>
+                    <Bold>翻译文件：</Bold>
+                    <Run Text="{Binding TranslateJsonPath, Converter={StaticResource FileNameConverter}}"/>
+                </TextBlock>
+                <CheckBox Content="大范围模式（如果报错可以取消，如果还报错，请提交Issue）" IsChecked="{Binding IsUnsafeMode}" VerticalContentAlignment="Center"/>
+            </StackPanel>
 
-        <Button Grid.Column="1" Content="翻译所有文件" Command="{Binding TranslateCommand}" Margin="0,0,5,0"/>
-        <Button Grid.Column="2" Content="回退" Command="{Binding RestoreCommand}"/>
+            <Button Grid.Column="1" 
+                    Height="30"
+                    Command="{Binding TranslateCommand}" 
+                    c:GamepadBindings.GamepadA="{Binding TranslateCommand}"
+                    Tag="TranslateUserControl.Do"
+                    Margin="0,0,5,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" VerticalAlignment="Center">翻译所有文件</TextBlock>
+                    <c:GamepadAXBY Text="A" Fill="#107C10" Size="20" FontSize="12" Grid.Column="1"></c:GamepadAXBY>
+                </Grid>
+            </Button>
+            <Button Grid.Column="2" 
+                    Height="30"
+                    Command="{Binding RestoreCommand}"
+                    c:GamepadBindings.GamepadB="{Binding RestoreCommand}"
+                    Tag="TranslateUserControl.Back"
+                    >
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" VerticalAlignment="Center">回退</TextBlock>
+                    <c:GamepadAXBY Text="B" Fill="#C1272D" Size="20" FontSize="12" Grid.Column="1"></c:GamepadAXBY>
+                </Grid>
+            </Button>
+        </Grid>
 
-        <ListView Grid.Row="2" Grid.ColumnSpan="3" 
+        <ListView Grid.Row="2" 
                   ItemsSource="{Binding GameDataFiles}"
                   Margin="0,5,0,0">
             <ListView.View>

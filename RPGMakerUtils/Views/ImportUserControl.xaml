@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:RPGMakerUtils.Views"
              xmlns:vm="clr-namespace:RPGMakerUtils.ViewModels"
              xmlns:conv="clr-namespace:RPGMakerUtils.Converters"
+             xmlns:c="clr-namespace:RPGMakerUtils.Controller"
              Foreground="Black" Padding="10"
              mc:Ignorable="d" d:Background="White" d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
@@ -26,27 +27,34 @@
         </Grid.RowDefinitions>
         <Button Grid.Row="0" Grid.Column="0" Margin="10" FontSize="18"
                 Background="#F0F0F0" BorderThickness="0"
-                Command="{Binding ImportGameCommand}">
+                Command="{Binding ImportGameCommand}"
+                Tag="ImportUserControl.EXE"
+                c:GamepadBindings.GamepadA="{Binding ImportGameCommand}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <TextBlock Text="点击选择拖入exe文件&#x0a;" HorizontalAlignment="Center"/>
                 <TextBlock Grid.Row="1"
                            TextWrapping="WrapWithOverflow"
                            HorizontalAlignment="Center" VerticalAlignment="Center"
                            Text="{Binding GamePath, Converter={StaticResource FileNameConverter}}"/>
+                <c:GamepadA Grid.Row="2"></c:GamepadA>
             </Grid>
         </Button>
         <Button Grid.Row="0" Grid.Column="1" Margin="10" FontSize="18"
                 Background="#F0F0F0" BorderThickness="0"
-                Command="{Binding ImportTranslateJsonCommand}">
+                Command="{Binding ImportTranslateJsonCommand}"
+                Tag="ImportUserControl.JSON"
+                c:GamepadBindings.GamepadB="{Binding ImportTranslateJsonCommand}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <TextBlock Text="点击选择或拖入翻译文件" HorizontalAlignment="Center"/>
                 <TextBlock Grid.Row="1" Text="（.json 格式）&#x0a;" HorizontalAlignment="Center"/>
@@ -54,6 +62,7 @@
                            TextWrapping="WrapWithOverflow"
                            HorizontalAlignment="Center" VerticalAlignment="Center"
                            Text="{Binding TranslateJsonPath, Converter={StaticResource FileNameConverter}}"/>
+                <c:GamepadB Grid.Row="3"></c:GamepadB>
             </Grid>
         </Button>
         <TextBlock Grid.Row="1" Grid.ColumnSpan="2">

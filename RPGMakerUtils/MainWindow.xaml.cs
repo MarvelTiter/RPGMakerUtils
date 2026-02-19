@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using RPGMakerUtils.ViewModels;
 using RPGMakerUtils.Resources;
+using RPGMakerUtils.Controller;
 
 namespace RPGMakerUtils
 {
@@ -22,8 +23,31 @@ namespace RPGMakerUtils
             InitializeComponent();
             _viewModel = (MainViewModel)DataContext;
             this.Loaded += MainWindow_Loaded;
+            ControllerManager.Instance.ButtonPressed += Instance_ButtonPressed;
         }
+        private void Instance_ButtonPressed(object sender, ControllerManager.GamepadButtonEventArgs e)
+        {
 
+            if (e.Button == SharpDX.XInput.GamepadButtonFlags.LeftShoulder)
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    var currentIndex = tabs.SelectedIndex;
+                    if (currentIndex == 0) return;
+                    tabs.SelectedIndex--;
+                });
+            }
+            else if (e.Button == SharpDX.XInput.GamepadButtonFlags.RightShoulder)
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    var max = tabs.Items.Count - 1;
+                    var currentIndex = tabs.SelectedIndex;
+                    if (currentIndex == max) return;
+                    tabs.SelectedIndex++;
+                });
+            }
+        }
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
             if (!string.IsNullOrEmpty(App.StartupDropPath))
@@ -38,7 +62,7 @@ namespace RPGMakerUtils
         {
             if (e.Data.GetDataPresent(DataFormats.FileDrop))
             {
-                string[] files = (string[])e.Data.GetData(  DataFormats.FileDrop);
+                string[] files = (string[])e.Data.GetData(DataFormats.FileDrop);
                 if (!_viewModel.IsRunning && files != null && files.Length > 0)
                 {
                     string extension = Path.GetExtension(files[0])?.ToLower();

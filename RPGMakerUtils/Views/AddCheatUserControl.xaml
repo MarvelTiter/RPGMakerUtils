@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:RPGMakerUtils.Views"
              xmlns:vm="clr-namespace:RPGMakerUtils.ViewModels"
+             xmlns:c="clr-namespace:RPGMakerUtils.Controller"
              xmlns:conv="clr-namespace:RPGMakerUtils.Converters"
              Foreground="Black" Padding="10"
              mc:Ignorable="d" d:Background="White" d:FontSize="16" d:DesignHeight="450" d:DesignWidth="800">
@@ -51,7 +52,33 @@
             3. 已修改（<Run Text="{Binding GameVersion, Converter={StaticResource VersionWwwPathConverter}}"/>js/main.js.zip <Run Text="{Binding GameMainJsBackupPath, Converter={StaticResource FileExistsConverter}, Mode=OneWay}"/>）
         </TextBlock>
 
-        <Button Grid.Row="1" FontSize="20" Content="添加作弊" Command="{Binding AddCheatCommand}" Margin="0,5,0,0"/>
-        <Button Grid.Row="1" Grid.Column="1" FontSize="20" Content="回退" Command="{Binding RestoreCommand}" Margin="5,5,0,0"/>
+        <Button Grid.Row="1" FontSize="20" 
+                Command="{Binding AddCheatCommand}" 
+                c:GamepadBindings.GamepadA="{Binding AddCheatCommand}"
+                Tag="AddCheatUserControl.Do"
+                Margin="0,5,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="20">添加作弊</TextBlock>
+                <c:GamepadA Grid.Column="1"></c:GamepadA>
+            </Grid>
+        </Button>
+        <Button Grid.Row="1" Grid.Column="1" FontSize="20" 
+                Command="{Binding RestoreCommand}" 
+                c:GamepadBindings.GamepadB="{Binding RestoreCommand}"
+                Tag="AddCheatUserControl.Back"
+                Margin="5,5,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="20">回退</TextBlock>
+                <c:GamepadB Grid.Column="1"></c:GamepadB>
+            </Grid>
+        </Button>
     </Grid>
 </UserControl>
